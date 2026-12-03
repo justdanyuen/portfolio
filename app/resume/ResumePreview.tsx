@@ -31,21 +31,21 @@ export default function ResumePreview() {
 
   return (
     <>
-      {/* Below lg: full page scaled to fit the leftover height, shadow hugs the paper.
-          lg+: the original white card at a fixed 8.5x11 ratio. */}
+      {/* Full page scaled to fit the leftover height, shadow hugs the paper
+          (phones/tablets only: on desktop the page links to the PDF instead) */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="View resume full screen"
-        className="relative block min-h-[240px] w-full flex-1 cursor-zoom-in transition-transform duration-500 hover:-translate-y-1 lg:aspect-[8.5/11] lg:min-h-0 lg:flex-none lg:overflow-hidden lg:rounded-xl lg:border lg:border-resume-blue/20 lg:bg-white lg:shadow-xl lg:shadow-black/10"
+        className="relative block min-h-[240px] w-full flex-1 cursor-zoom-in transition-transform duration-500 hover:-translate-y-1"
       >
         <Image
           src={withBasePath(RESUME_SRC)}
           alt="Justin Yuen resume"
           fill
           priority
-          sizes="(max-width: 1024px) 100vw, 65vw"
-          className="object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.18)] lg:drop-shadow-none"
+          sizes="100vw"
+          className="object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
         />
       </button>
 

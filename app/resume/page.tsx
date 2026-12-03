@@ -24,9 +24,9 @@ export default function ResumePage() {
       {/* Subtle neutral band, pinned to viewport, matching the About page band */}
       <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-screen bg-gradient-to-b from-[#B5B1A8] from-0% to-transparent to-70% opacity-60" />
 
-      {/* One column: title (left, like other pages), then skills, download link and
-          the preview in a centered page-width column. Below lg the page is one
-          screen tall and the preview fills the leftover space. */}
+      {/* Below lg: one screen tall; skills, download link, then the preview
+          filling the leftover space. lg+: no preview; skills and a prompt to
+          open the PDF, in a centered column under the title. */}
       <section className="flex min-h-svh w-full flex-col px-6 pb-24 pt-20 sm:px-10 lg:block lg:min-h-0 lg:px-16 lg:pb-24 lg:pt-36">
         <div className="flex flex-1 flex-col gap-6 lg:gap-10">
           <motion.div variants={container} initial="hidden" animate="show">
@@ -57,7 +57,7 @@ export default function ResumePage() {
               </div>
             </motion.div>
 
-            <motion.div variants={item} className="mt-5 lg:mx-auto lg:mt-8 lg:max-w-[760px]">
+            <motion.div variants={item} className="mt-5 lg:hidden">
               <a
                 href={withBasePath("/resume.pdf")}
                 download
@@ -66,13 +66,46 @@ export default function ResumePage() {
                 Download PDF
               </a>
             </motion.div>
+
+            {/* lg+: no inline preview, just a prompt to open the PDF itself */}
+            <motion.div
+              variants={item}
+              className="hidden lg:mx-auto lg:mt-12 lg:block lg:max-w-[760px]"
+            >
+              <div className="rounded-xl border border-resume-blue/20 bg-white/50 px-8 py-10">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-resume-blue">
+                  Full resume
+                </p>
+                <p className="mt-3 text-lg text-foreground/80">
+                  Experience, education, projects and technical skills on one
+                  page.
+                </p>
+
+                <div className="mt-6 flex items-center gap-6">
+                  <a
+                    href={withBasePath("/resume.pdf")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md bg-resume-blue px-5 py-2.5 text-sm font-medium uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-80"
+                  >
+                    Open resume ↗
+                  </a>
+                  <a
+                    href={withBasePath("/resume.pdf")}
+                    download
+                    className="border-b border-resume-blue pb-1 text-sm font-medium uppercase tracking-[0.15em] text-resume-blue transition-opacity hover:opacity-60"
+                  >
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
 
-          {/* Resume */}
+          {/* Resume preview: phones/tablets only */}
           <motion.div
             {...slideIn}
-            // lg+: a page-sized card, centered with the skills/download column above
-            className="flex w-full flex-1 flex-col lg:mx-auto lg:block lg:max-w-[760px]"
+            className="flex w-full flex-1 flex-col lg:hidden"
           >
             <div className="mb-3 flex items-center justify-between lg:mb-4">
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-resume-blue">

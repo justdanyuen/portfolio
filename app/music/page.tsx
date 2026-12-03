@@ -227,17 +227,19 @@ const selectedReleases = [
 
 export default function MusicPage() {
   return (
-    <div className="relative">
+    // Page entrance, matching the other pages: title, summary, then the rest
+    // of the page as one block, each fading up in turn
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="show"
+      className="relative"
+    >
       {/* Subtle neutral band, pinned to viewport, matching the other pages */}
       <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-screen bg-gradient-to-b from-[#B5B1A8] from-0% to-transparent to-70% opacity-60" />
 
       {/* 1. Intro: singing from a young age */}
-      <motion.section
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="w-full px-6 pt-20 sm:px-10 lg:px-16 lg:pt-36"
-      >
+      <section className="w-full px-6 pt-20 sm:px-10 lg:px-16 lg:pt-36">
         <motion.h1
           variants={item}
           className="font-sans text-3xl font-bold text-foreground sm:text-4xl"
@@ -254,10 +256,11 @@ export default function MusicPage() {
             {p}
           </motion.p>
         ))}
-      </motion.section>
+      </section>
 
       {/* 2. Arrangements */}
-      <section
+      <motion.section
+        variants={item}
         id="arrangements"
         className="w-full scroll-mt-24 px-6 pb-24 pt-10 sm:px-10 lg:scroll-mt-36 lg:px-16 lg:pb-32 lg:pt-14"
       >
@@ -322,7 +325,7 @@ export default function MusicPage() {
             <ReleaseGrid items={selectedReleases} />
           </div>
         )}
-      </section>
-    </div>
+      </motion.section>
+    </motion.div>
   );
 }

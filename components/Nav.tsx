@@ -112,11 +112,25 @@ export default function Nav() {
         {/* Desktop / tablet links */}
         <div className="hidden items-center gap-4 text-lg font-medium [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] sm:flex md:gap-6 md:text-2xl">
           {/* <Link className={linkClass} href="/">HOME</Link> */}
-          {links.map((link) => (
-            <Link key={link.href} className={linkClass} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) =>
+            // Resume opens the PDF itself in a new tab here; the mobile menu
+            // still goes to the /resume page with its inline preview
+            link.href === "/resume" ? (
+              <a
+                key={link.href}
+                className={linkClass}
+                href={withBasePath("/resume.pdf")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} className={linkClass} href={link.href}>
+                {link.label}
+              </Link>
+            )
+          )}
         </div>
 
         {/* Mobile hamburger: three lines that morph into an X */}

@@ -8,15 +8,37 @@ import { motion, AnimatePresence, type Variants } from "motion/react";
 import { withBasePath } from "@/lib/basePath";
 import { showMusicPage } from "@/lib/features";
 
+// Each link hovers to its own page's accent color. The home page sits on an
+// olive backdrop, so there the links use the light variants to stay readable.
+// (Full class names written out so Tailwind picks them up.)
 const links = [
-  { href: "/about", label: "ABOUT" },
-  { href: "/projects", label: "PROJECTS" },
-  { href: "/music", label: "MUSIC" },
-  { href: "/resume", label: "RESUME" },
+  {
+    href: "/about",
+    label: "ABOUT",
+    hover: "hover:text-olive",
+    hoverOnHome: "hover:text-olive-light",
+  },
+  {
+    href: "/projects",
+    label: "PROJECTS",
+    hover: "hover:text-purple",
+    hoverOnHome: "hover:text-purple-light",
+  },
+  {
+    href: "/music",
+    label: "MUSIC",
+    hover: "hover:text-music",
+    hoverOnHome: "hover:text-music-light",
+  },
+  {
+    href: "/resume",
+    label: "RESUME",
+    hover: "hover:text-resume-blue",
+    hoverOnHome: "hover:text-resume-blue-light",
+  },
 ].filter((link) => link.href !== "/music" || showMusicPage); // Music is WIP: dev only
 
-const linkClass =
-  "transition-all duration-200 hover:scale-110 hover:opacity-60";
+const linkClass = "transition-colors duration-200";
 
 // One neutral tint for the mobile menu on every page (the warm grey of the
 // About/Music/Resume page bands), light at the top fading lighter below
@@ -112,13 +134,16 @@ export default function Nav() {
         {/* Desktop / tablet links */}
         <div className="hidden items-center gap-4 text-lg font-medium [text-shadow:0_1px_3px_rgba(0,0,0,0.35)] sm:flex md:gap-6 md:text-2xl">
           {/* <Link className={linkClass} href="/">HOME</Link> */}
-          {links.map((link) =>
+          {links.map((link) => {
+            const className = `${linkClass} ${
+              pathname === "/" ? link.hoverOnHome : link.hover
+            }`;
             // Resume opens the PDF itself in a new tab here; the mobile menu
             // still goes to the /resume page with its inline preview
-            link.href === "/resume" ? (
+            return link.href === "/resume" ? (
               <a
                 key={link.href}
-                className={linkClass}
+                className={className}
                 href={withBasePath("/resume.pdf")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -126,11 +151,11 @@ export default function Nav() {
                 {link.label}
               </a>
             ) : (
-              <Link key={link.href} className={linkClass} href={link.href}>
+              <Link key={link.href} className={className} href={link.href}>
                 {link.label}
               </Link>
-            )
-          )}
+            );
+          })}
         </div>
 
         {/* Mobile hamburger: three lines that morph into an X */}

@@ -282,14 +282,21 @@ export default async function AboutPage() {
         {/* Cal Poly text */}
         <div id="cal-poly" className="mt-16 scroll-mt-24 lg:mt-24 lg:scroll-mt-36">
           <h2 className="mb-4 font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
-            Cal Poly San Luis Obispo
+            <a
+              href="https://www.calpoly.edu/major/computer-science"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[#4A7C4E]"
+            >
+              Cal Poly San Luis Obispo
+            </a>
           </h2>
           {/* <h3 className="mb-4 font-sans text-lg font-semibold text-foreground">
             San Luis Obispo, California
           </h3> */}
           <div className="lg:mt-8">
           <p className="mt-5 text-lg sm:text-xl lg:mt-0 lg:mb-8 lg:last:mb-0 lg:text-2xl leading-relaxed text-foreground/80">
-            Growing up in a time when technology was becoming increasingly 
+            Growing up in a time when technology is becoming increasingly 
             woven into everyday life, I was drawn to understanding how complex 
             systems work and how they can be built to solve real problems. 
             At Cal Poly, I had the opportunity to explore computer science 
@@ -323,7 +330,16 @@ export default async function AboutPage() {
 
           <p className="mt-5 text-lg sm:text-xl lg:mt-0 lg:mb-8 lg:last:mb-0 lg:text-2xl leading-relaxed text-foreground/80">
             A large part of my college experience was spent with my time
-            in Take It SLO, Cal Poly's premier acappella group. Coming into
+            in{" "}
+            <a
+              href="https://www.instagram.com/takeitslo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[#2563EB]"
+            >
+              Take It SLO
+            </a>
+            , Cal Poly's premier acappella group. Coming into
             college, I was a huge fan of the acappella scene popularized by
             groups like Pentatonix and movies like Pitch Perfect. However,
             it was super daunting as a freshman with no prior group singing
@@ -332,10 +348,7 @@ export default async function AboutPage() {
             as I met some of my closest lifelong friends, learned how to 
             arrange and produce music, and performed across the central coast
             and Los Angeles at various events throughout the years.
-          </p>
-
-          <p className="mt-5 text-lg sm:text-xl lg:mt-0 lg:mb-8 lg:last:mb-0 lg:text-2xl leading-relaxed text-foreground/80">
-            From 2022 to 2025, I served as the group&apos;s music director,
+            From 2022 to 2025 I served as the group&apos;s music director,
             leading bi-weekly rehearsals on tone, blend, dynamics, and
             articulation. I also arranged for the group and took our music
             into the studio, directing recording sessions and helping with
@@ -377,14 +390,21 @@ export default async function AboutPage() {
         {/* Berklee text */}
         <div id="berklee" className="scroll-mt-24 lg:scroll-mt-36">
           <h2 className="mb-4 font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground">
-              Berklee Valencia - Berklee College of Music 
+            <a
+              href="https://valencia.berklee.edu/graduate-programs/mpti/music-production-technology-and-innovation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[#B23B3B]"
+            >
+              Berklee Valencia - Berklee College of Music
+            </a>
           </h2>
           {/* <h3 className="mb-4 font-sans text-lg font-semibold text-foreground">
             Valencia, Spain 
           </h3> */}
           <div className="lg:mt-8">
           <p className="mt-5 text-lg sm:text-xl lg:mt-0 lg:mb-8 lg:last:mb-0 lg:text-2xl leading-relaxed text-foreground/80">
-            In August 2025, I moved across the world from Northern California to Valencia,
+            In August 2025, I moved across the world from California to Valencia,
             Spain to pursue a master's degree in Music Production, Technology, and Innovation. 
             I spent a year at Berklee College of Music's Valencia study abroad campus, 
             where I learned advanced concepts in audio engineering, surround sound mixing,
@@ -397,7 +417,16 @@ export default async function AboutPage() {
           </p>
 
           <p className="mt-5 text-lg sm:text-xl lg:mt-0 lg:mb-8 lg:last:mb-0 lg:text-2xl leading-relaxed text-foreground/80">
-            Outside of class, I founded and directed Viva Voce, an a cappella
+            Outside of class, I founded and directed{" "}
+            <a
+              href="https://www.instagram.com/vivavoceacappella/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[#8B1E3F]"
+            >
+              Viva Voce
+            </a>
+            , an a cappella
             group bringing together singers from around the world. The
             group&apos;s recordings became source material for my thesis
             project,{" "}
@@ -444,7 +473,16 @@ export default async function AboutPage() {
             of my thesis project in anticipation for release, mixing and 
             production for various artists, and exploring new ideas for 
             software development in the audio scene. I've recently joined 
-            membership under the Audio Engineering Society, and look forward
+            membership under the{" "}
+            <a
+              href="https://aes.org/about/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-[#2563EB]"
+            >
+              Audio Engineering Society
+            </a>
+            , and look forward
             to connecting with other audio professionals and enthusiasts in 
             the field. On the side, I love creating vocal-arrangements in my 
             free time and keeping in-touch with my creative side. Feel free to

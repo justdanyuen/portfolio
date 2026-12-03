@@ -27,7 +27,7 @@ export default function ResumePage() {
       {/* Below lg: one screen tall; skills, download link, then the preview
           filling the leftover space. lg+: no preview; skills and a prompt to
           open the PDF, in a centered column under the title. */}
-      <section className="flex min-h-svh w-full flex-col px-6 pb-24 pt-20 sm:px-10 lg:block lg:min-h-0 lg:px-16 lg:pb-24 lg:pt-36">
+      <section className="flex min-h-svh w-full flex-col px-6 pb-8 sm:pb-24 pt-20 sm:px-10 lg:block lg:min-h-0 lg:px-16 lg:pb-24 lg:pt-36">
         <div className="flex flex-1 flex-col gap-6 lg:gap-10">
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.h1

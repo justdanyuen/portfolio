@@ -1,11 +1,32 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 
 export default function Footer() {
+  const isHome = usePathname() === "/";
+
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-40">
+    // Feathered blur like the Nav everywhere, except the mobile home page:
+    // there it's a solid tinted bar with a top border, so it stands out
+    // against the title image.
+    <footer
+      // Pinned to the bottom of the viewport on desktop (sm+) and on the
+      // mobile home page. Other mobile pages: in the page flow, so it only
+      // shows once you scroll to the bottom.
+      className={`z-40 ${
+        isHome ? "fixed" : "relative sm:fixed"
+      } bottom-0 left-0 right-0 ${
+        isHome
+          ? "border-t border-black/10 bg-[var(--background)]/25 backdrop-blur-md sm:border-none sm:bg-transparent sm:backdrop-blur-none"
+          : ""
+      }`}
+    >
       {/* Blurred backing layer, feathered out at the top edge (mirrors Nav) */}
       <div
-        className="absolute inset-0 backdrop-blur-md"
+        className={`absolute inset-0 backdrop-blur-md ${
+          isHome ? "hidden sm:block" : ""
+        }`}
         style={{
           maskImage:
             "linear-gradient(to top, black 0%, black 55%, transparent 100%)",

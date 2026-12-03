@@ -262,7 +262,7 @@ export default function MusicPage() {
       <motion.section
         variants={item}
         id="arrangements"
-        className="w-full scroll-mt-24 px-6 pb-24 pt-10 sm:px-10 lg:scroll-mt-36 lg:px-16 lg:pb-32 lg:pt-14"
+        className="w-full scroll-mt-24 px-6 pb-8 sm:pb-24 pt-10 sm:px-10 lg:scroll-mt-36 lg:px-16 lg:pb-32 lg:pt-14"
       >
         <h2 className="font-sans text-2xl font-semibold text-foreground sm:text-3xl lg:text-4xl">
           Arrangements

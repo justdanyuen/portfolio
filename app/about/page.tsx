@@ -421,7 +421,7 @@ export default async function AboutPage() {
         <PhotoCarousel photos={berkleeGallery} />
       </div> */}
 
-      <section className="mt-12 w-full px-6 pb-24 pt-8 sm:px-10 lg:mt-24 lg:px-16 lg:pb-32 lg:pt-16">
+      <section className="mt-12 w-full px-6 pb-8 sm:pb-24 pt-8 sm:px-10 lg:mt-24 lg:px-16 lg:pb-32 lg:pt-16">
         <div
           id="work"
           className="scroll-mt-24 lg:scroll-mt-36"

@@ -63,7 +63,7 @@ export default function ProjectsPage() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="w-full px-6 pb-24 pt-20 sm:px-10 lg:px-16 lg:pt-36"
+        className="w-full px-6 pb-8 sm:pb-24 pt-20 sm:px-10 lg:px-16 lg:pt-36"
       >
         <motion.h1
           variants={item}

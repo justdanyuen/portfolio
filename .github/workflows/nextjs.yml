@@ -9,6 +9,10 @@ on:
     branches: ["main"]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  # Daily rebuild so the Music page picks up new Instagram reels
+  # (Behold's free plan refreshes the feed once a day)
+  schedule:
+    - cron: "0 14 * * *" # 14:00 UTC
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -65,6 +69,10 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Remove any stray .next cache before building
         run: rm -rf .next
+      - name: Fetch latest Instagram reels
+        run: node scripts/fetch-reels.mjs
+        env:
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Debug - inspect built output for basePath

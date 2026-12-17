@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/fetch-reels.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "thumbs": "node scripts/make-thumbs.mjs"
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "reels": "node scripts/fetch-reels.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

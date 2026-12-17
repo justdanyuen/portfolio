@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { FaInstagram, FaPlay, FaSpotify } from "react-icons/fa";
@@ -90,6 +92,22 @@ function ReleaseGrid({ items }: { items: Release[] }) {
   );
 }
 
+// Latest reels from the Behold feed, saved at build time by
+// scripts/fetch-reels.mjs. Falls back to the hand-picked list in ./content.ts
+// when the feed hasn't been fetched (no BEHOLD_FEED_URL, or it failed).
+function loadReels(): Reel[] {
+  const file = path.join(process.cwd(), "app/music/reels.generated.json");
+  if (existsSync(file)) {
+    try {
+      const reels = JSON.parse(readFileSync(file, "utf8")) as Reel[];
+      if (reels.length > 0) return reels;
+    } catch {
+      // Unreadable file: use the hand-picked reels
+    }
+  }
+  return instagram.reels;
+}
+
 // Vertical reel cards (9:16) that open the reel on Instagram
 function ReelGrid({ items }: { items: Reel[] }) {
   return (
@@ -97,11 +115,16 @@ function ReelGrid({ items }: { items: Reel[] }) {
     // cards kept narrower so the extra width goes into the gaps between them
     <ul className="grid grid-cols-2 gap-4 sm:flex sm:justify-between sm:gap-6">
       {items.map((r) => (
-        <li key={r.url} className="sm:w-[19%]">
+        // An odd card out at the end of the phone grid is centered on its own row
+        <li
+          key={r.url}
+          className="last:odd:col-span-2 last:odd:w-[calc(50%-0.5rem)] last:odd:justify-self-center sm:w-[19%] sm:last:odd:w-[19%]"
+        >
           <a
             href={r.url}
             target="_blank"
             rel="noopener noreferrer"
+            title={r.caption}
             className="group block"
           >
             <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-gradient-to-br from-music via-music/80 to-[#5b3a20] shadow-md">
@@ -129,7 +152,14 @@ function ReelGrid({ items }: { items: Reel[] }) {
                 <FaPlay className={r.cover ? "ml-0.5 text-sm" : "ml-1 text-lg"} />
               </span>
             </div>
-            <p className="mt-3 font-sans text-base font-medium text-foreground transition-opacity group-hover:opacity-70">
+            {r.series && (
+              <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-music">
+                {r.series}
+              </p>
+            )}
+            <p
+              className={`${r.series ? "mt-1" : "mt-3"} font-sans text-base font-medium text-foreground transition-opacity group-hover:opacity-70`}
+            >
               {r.title}
             </p>
           </a>
@@ -226,6 +256,8 @@ const selectedReleases = [
 ];
 
 export default function MusicPage() {
+  const reels = loadReels();
+
   return (
     // Page entrance, matching the other pages: title, summary, then the rest
     // of the page as one block, each fading up in turn
@@ -311,8 +343,8 @@ export default function MusicPage() {
           <p className="mb-6 text-base text-foreground/70 sm:text-lg">
             {instagram.blurb}
           </p>
-          {instagram.reels.length > 0 ? (
-            <ReelGrid items={instagram.reels} />
+          {reels.length > 0 ? (
+            <ReelGrid items={reels} />
           ) : (
             <ComingSoon>Instagram reels coming soon</ComingSoon>
           )}

@@ -54,3 +54,7 @@ PRODUCT.md
 /public/images/cal-poly/*.jpg
 /public/images/cal-poly/*.JPG
 /public/images/cal-poly/*.jpeg
+
+# Instagram reels pulled from Behold at build time (scripts/fetch-reels.mjs)
+/app/music/reels.generated.json
+/public/images/reels-feed/

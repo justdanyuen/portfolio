@@ -298,6 +298,10 @@ export type Reel = {
   url: string;
   /** Short label under the thumbnail */
   title: string;
+  /** Small label above the title, e.g. "12 Days of Acappella · Day 3" */
+  series?: string;
+  /** Full Instagram caption, shown as the card's hover tooltip */
+  caption?: string;
   /**
    * Cover image (9:16), e.g. "/images/music/reels/reel-1.webp". Instagram blocks
    * automatic thumbnail fetching, so save a screenshot of the reel's cover frame
@@ -307,8 +311,8 @@ export type Reel = {
 };
 
 export const instagram = {
-  handle: "", // TODO: e.g. "@justdanyuen"
-  url: "", // TODO: profile/reels page, e.g. "https://www.instagram.com/<handle>/reels/"
+  handle: "@justdanyuen",
+  url: "https://www.instagram.com/justdanyuen/reels/",
   blurb: "Short clips of a cappella arragements I've recorded, more to come soon...",
   reels: [
     {

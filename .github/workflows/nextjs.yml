@@ -9,10 +9,11 @@ on:
     branches: ["main"]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
-  # Daily rebuild so the Music page picks up new Instagram reels
-  # (Behold's free plan refreshes the feed once a day)
+  # Twice-daily rebuild so the Music page picks up new Instagram reels.
+  # Behold's free plan refreshes the feed once a day; two rebuilds mean a
+  # new reel reaches the site within ~12 hours of Behold picking it up.
   schedule:
-    - cron: "0 14 * * *" # 14:00 UTC
+    - cron: "0 2,14 * * *" # 02:00 and 14:00 UTC (6pm and 6am Pacific)
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
